@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Prediksi Angka Macau</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0f172a;color:#e2e8f0}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px}.app{max-width:760px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #0005}header{text-align:center;padding:28px;background:linear-gradient(110deg,#4f46e5,#9333ea)}h1{margin:0;color:white;font-size:clamp(1.5rem,5vw,2rem)}header p{margin:8px 0 0;color:#e0e7ff}main{padding:24px;display:grid;gap:22px}section{border-top:1px solid #334155;padding-top:20px}h2{font-size:1rem;margin:0 0 12px}.form{display:flex;gap:10px}input{min-width:0;flex:1;background:#0f172a;color:white;border:1px solid #475569;border-radius:12px;padding:12px;font-size:1.2rem;text-align:center;letter-spacing:.3em}button{border:0;border-radius:10px;padding:11px 14px;background:#4f46e5;color:white;font-weight:700;cursor:pointer}button.secondary{background:#334155}button.danger{background:#7f1d1d}button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.error{color:#fda4af;min-height:1.2em}.output{margin-top:14px;padding:14px;background:#0f172a;border-radius:12px;line-height:1.8;overflow-wrap:anywhere}.output strong{color:#a5b4fc}.history{display:grid;gap:8px}.history-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f172a;padding:10px 12px;border-radius:10px}.history-row button{padding:7px 10px;background:#475569}footer{text-align:center;padding:15px;color:#94a3b8;font-size:.8rem;border-top:1px solid #334155}@media(max-width:500px){body{padding:10px}.app{border-radius:18px}main{padding:18px}.form{flex-wrap:wrap}.form input{flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header><h1>Prediksi Angka Macau</h1><p>Kalkulator rumus AS · KOP · KEPALA · EKOR · 5D</p></header>
+    <main>
+      <section>
+        <h2>Macau 4D</h2>
+        <div class="form"><input id="input4" inputmode="numeric" maxlength="4" placeholder="1234" aria-label="Masukkan 4 angka"><button id="calculate4">Hitung 4D</button></div>
+        <p class="error" id="error4" role="alert"></p><div class="output" id="output4" hidden></div>
+        <div class="actions"><button class="secondary" id="export">Unduh database.json</button><button class="secondary" id="sync">Sync ke GitHub</button><button class="danger" id="clear4">Hapus riwayat 4D</button></div>
+      </section>
+      <section>
+        <h2>Macau 5D</h2>
+        <div class="form"><input id="input5" inputmode="numeric" maxlength="5" placeholder="12345" aria-label="Masukkan 5 angka"><button id="calculate5">Hitung 5D</button></div>
+        <p class="error" id="error5" role="alert"></p><div class="output" id="output5" hidden></div>
+        <div class="actions"><button class="danger" id="clear5">Hapus riwayat 5D</button></div>
+      </section>
+      <section><h2>Riwayat 4D</h2><div id="history4" class="history"></div></section>
+      <section><h2>Riwayat 5D</h2><div id="history5" class="history"></div></section>
+    </main>
+    <footer>Catatan: hasil hanya alat bantu hitung rumus matematika angka (0–9), bukan jaminan hasil.</footer>
+  </div>
+  <script src="./database.js"></script>
+  <script>
+    const stamp = () => new Intl.DateTimeFormat('id-ID', { dateStyle:'medium', timeStyle:'medium' }).format(new Date());
+    function calculate(size) {
+      const input = document.getElementById(`input${size}`);
+      const error = document.getElementById(`error${size}`);
+      const output = document.getElementById(`output${size}`);
+      const value = input.value.trim();
+      if (!new RegExp(`^\\d{${size}}$`).test(value)) { error.textContent = `Masukkan tepat ${size} angka (0-9).`; output.hidden = true; input.focus(); return; }
+      error.textContent = '';
+      const digits = [...value].map(Number);
+      const plus = digits.map(n => (n + 1) % 10);
+      const minus = digits.map(n => (n + 9) % 10);
+      const combined = [...digits, ...plus, ...minus];
+      const unique = [...new Set(combined)];
+      output.innerHTML = `<div><strong>Angka awal:</strong> ${digits.join(' ')}</div><div><strong>Ditambah 1:</strong> ${plus.join(' ')}</div><div><strong>Dikurangi 1:</strong> ${minus.join(' ')}</div><div><strong>Gabungan:</strong> ${combined.join('')}</div><div><strong>Angka unik:</strong> ${unique.join('')} (${unique.length})</div>`;
+      output.hidden = false;
+      const key = size === 4 ? 'history4D' : 'history5D';
+      const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D();
+      history.unshift({ id: Date.now(), angka: value, waktu: stamp(), unikCount: unique.length });
+      if (history.length > 50) history.pop();
+      (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, history);
+      renderHistory(size);
+    }
+    function renderHistory(size) {
+      const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D();
+      const container = document.getElementById(`history${size}`);
+      container.replaceChildren();
+      if (!history.length) { container.textContent = 'Belum ada riwayat tersimpan.'; return; }
+      history.forEach(item => {
+        const row = document.createElement('div'); row.className = 'history-row';
+        const info = document.createElement('span'); info.textContent = `${item.angka} — ${item.waktu} — ${item.unikCount} angka unik`;
+        const load = document.createElement('button'); load.textContent = 'Muat'; load.addEventListener('click', () => { document.getElementById(`input${size}`).value = item.angka; calculateFromHistory(size, item.angka); });
+        const remove = document.createElement('button'); remove.textContent = 'Hapus'; remove.addEventListener('click', () => { const next = history.filter(entry => entry.id !== item.id); (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, next); renderHistory(size); });
+        row.append(info, load, remove); container.append(row);
+      });
+    }
+    function calculateFromHistory(size, value) { document.getElementById(`input${size}`).value = value; calculate(size); const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D(); history.shift(); (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, history); renderHistory(size); }
+    for (const size of [4, 5]) {
+      const input = document.getElementById(`input${size}`);
+      input.addEventListener('input', () => { input.value = input.value.replace(/[^0-9]/g, '').slice(0, size); });
+      input.addEventListener('keydown', event => { if (event.key === 'Enter') calculate(size); });
+      document.getElementById(`calculate${size}`).addEventListener('click', () => calculate(size));
+      document.getElementById(`clear${size}`).addEventListener('click', () => { if (size === 4) MacauDB.save4D([]); else MacauDB.save5D([]); renderHistory(size); });
+      renderHistory(size);
+    }
+    document.getElementById('export').addEventListener('click', () => MacauDB.exportToJSON());
+    document.getElementById('sync').addEventListener('click', async () => {
+      const cfg = MacauDB.getGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        const owner = prompt('Username GitHub:'); if (!owner) return;
+        const repo = prompt('Nama repository:', 'prediksi-macau'); if (!repo) return;
+        const token = prompt('Personal Access Token dengan izin Contents: Read and write:'); if (!token) return;
+        MacauDB.saveGitHubConfig({ owner, repo, branch: 'main', path: 'database.json', token });
+      }
+      try { await MacauDB.syncToGitHub(); alert('Berhasil sync database.json ke GitHub.'); }
+      catch (err) { alert(`Gagal sync: ${err.message}`); }
+    });
+    MacauDB.initFromJSON().then(() => { renderHistory(4); renderHistory(5); });
+  </script>
+</body>
+</html>
