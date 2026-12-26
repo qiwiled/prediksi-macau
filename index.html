@@ -1,94 +1,993 @@
-<!doctype html>
+﻿```html
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
-  <title>Prediksi Angka Macau</title>
-  <style>
-    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0f172a;color:#e2e8f0}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px}.app{max-width:760px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #0005}header{text-align:center;padding:28px;background:linear-gradient(110deg,#4f46e5,#9333ea)}h1{margin:0;color:white;font-size:clamp(1.5rem,5vw,2rem)}header p{margin:8px 0 0;color:#e0e7ff}main{padding:24px;display:grid;gap:22px}section{border-top:1px solid #334155;padding-top:20px}h2{font-size:1rem;margin:0 0 12px}.form{display:flex;gap:10px}input{min-width:0;flex:1;background:#0f172a;color:white;border:1px solid #475569;border-radius:12px;padding:12px;font-size:1.2rem;text-align:center;letter-spacing:.3em}button{border:0;border-radius:10px;padding:11px 14px;background:#4f46e5;color:white;font-weight:700;cursor:pointer}button.secondary{background:#334155}button.danger{background:#7f1d1d}button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.error{color:#fda4af;min-height:1.2em}.output{margin-top:14px;padding:14px;background:#0f172a;border-radius:12px;line-height:1.8;overflow-wrap:anywhere}.output strong{color:#a5b4fc}.history{display:grid;gap:8px}.history-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f172a;padding:10px 12px;border-radius:10px}.history-row button{padding:7px 10px;background:#475569}footer{text-align:center;padding:15px;color:#94a3b8;font-size:.8rem;border-top:1px solid #334155}@media(max-width:500px){body{padding:10px}.app{border-radius:18px}main{padding:18px}.form{flex-wrap:wrap}.form input{flex-basis:100%}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Angka Macau</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-  <div class="app">
-    <header><h1>Prediksi Angka Macau</h1><p>Kalkulator rumus AS · KOP · KEPALA · EKOR · 5D</p></header>
-    <main>
-      <section>
-        <h2>Macau 4D</h2>
-        <div class="form"><input id="input4" inputmode="numeric" maxlength="4" placeholder="1234" aria-label="Masukkan 4 angka"><button id="calculate4">Hitung 4D</button></div>
-        <p class="error" id="error4" role="alert"></p><div class="output" id="output4" hidden></div>
-        <div class="actions"><button class="secondary" id="export">Unduh database.json</button><button class="secondary" id="sync">Sync ke GitHub</button><button class="danger" id="clear4">Hapus riwayat 4D</button></div>
-      </section>
-      <section>
-        <h2>Macau 5D</h2>
-        <div class="form"><input id="input5" inputmode="numeric" maxlength="5" placeholder="12345" aria-label="Masukkan 5 angka"><button id="calculate5">Hitung 5D</button></div>
-        <p class="error" id="error5" role="alert"></p><div class="output" id="output5" hidden></div>
-        <div class="actions"><button class="danger" id="clear5">Hapus riwayat 5D</button></div>
-      </section>
-      <section><h2>Riwayat 4D</h2><div id="history4" class="history"></div></section>
-      <section><h2>Riwayat 5D</h2><div id="history5" class="history"></div></section>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white flex flex-col">
+
+    <!-- Container Utama -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg bg-slate-800/90 backdrop-blur-md border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Header -->
+            <header class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-center relative">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
+                    Prediksi Angka Macau
+                </h1>
+                <p class="text-indigo-100 text-sm mt-1.5 font-medium">
+                    Kalkulator Rumus AS • KOP • KEPALA • EKOR
+                </p>
+                <div class="mt-3 flex justify-center gap-2">
+                    <button 
+                        id="btnExportDB" 
+                        type="button"
+                        class="text-[11px] font-semibold bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full border border-white/25 transition-all cursor-pointer"
+                    >
+                        ⬇️ Download database.json
+                    </button>
+                    <button 
+                        id="btnSyncGitHub" 
+                        type="button"
+                        class="text-[11px] font-semibold bg-emerald-500/30 hover:bg-emerald-500/45 text-white px-3.5 py-1.5 rounded-full border border-emerald-300/40 transition-all cursor-pointer"
+                    >
+                        ☁️ Sync ke GitHub
+                    </button>
+                    <button 
+                        id="btnOpenGHSettings" 
+                        type="button"
+                        class="text-[11px] font-semibold bg-slate-900/40 hover:bg-slate-900/60 text-white px-3 py-1.5 rounded-full border border-white/20 transition-all cursor-pointer"
+                        title="Pengaturan GitHub PAT"
+                    >
+                        ⚙️
+                    </button>
+                </div>
+            </header>
+
+            <!-- Konten -->
+            <div class="p-6 sm:p-8 space-y-6">
+                
+                <!-- Form Input 4 Angka -->
+                <div class="space-y-3">
+                    <label for="resultInput" class="block text-sm font-semibold text-slate-300 text-center">
+                        Masukkan 4 Angka Result Terakhir
+                    </label>
+                    <div class="flex gap-2 sm:gap-3">
+                        <input 
+                            type="text" 
+                            id="resultInput" 
+                            inputmode="numeric"
+                            maxlength="4" 
+                            placeholder="Contoh: 1234"
+                            class="w-full bg-slate-900 border-2 border-slate-600 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 rounded-2xl px-4 py-3.5 text-center text-2xl sm:text-3xl font-bold tracking-[0.4em] text-white placeholder:text-slate-600 placeholder:tracking-normal placeholder:text-base placeholder:font-normal transition-all outline-none"
+                        >
+                    </div>
+                    <!-- Pesan Error (Inline) -->
+                    <p id="errorMsg" class="hidden text-rose-400 text-xs sm:text-sm text-center font-medium bg-rose-500/10 border border-rose-500/20 py-2 px-3 rounded-xl"></p>
+
+                    <div class="flex gap-2.5 pt-1">
+                        <button 
+                            id="btnHitung"
+                            class="flex-1 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-lg shadow-indigo-600/30 transition-all text-sm sm:text-base cursor-pointer"
+                        >
+                            Hitung Prediksi
+                        </button>
+                        <button 
+                            id="btnReset"
+                            class="bg-slate-700 hover:bg-slate-600 active:scale-[0.98] text-slate-200 font-semibold py-3.5 px-5 rounded-2xl transition-all text-sm sm:text-base cursor-pointer"
+                            title="Reset input"
+                        >
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Output (Awalnya tersembunyi) -->
+                <div id="outputSection" class="hidden space-y-6 pt-4 border-t border-slate-700/80">
+                    
+                    <!-- Bagian 1: Pemisahan Posisi 4 Angka -->
+                    <section>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">
+                            Pemisahan Posisi Angka
+                        </h2>
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                            <!-- AS -->
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center shadow-inner">
+                                <span class="block text-[11px] font-bold text-indigo-400 uppercase tracking-wider">AS</span>
+                                <span id="outAs" class="block text-2xl sm:text-3xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <!-- KOP -->
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center shadow-inner">
+                                <span class="block text-[11px] font-bold text-emerald-400 uppercase tracking-wider">KOP</span>
+                                <span id="outKop" class="block text-2xl sm:text-3xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <!-- KEPALA -->
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center shadow-inner">
+                                <span class="block text-[11px] font-bold text-amber-400 uppercase tracking-wider">KEPALA</span>
+                                <span id="outKepala" class="block text-2xl sm:text-3xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <!-- EKOR -->
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 text-center shadow-inner">
+                                <span class="block text-[11px] font-bold text-rose-400 uppercase tracking-wider">EKOR</span>
+                                <span id="outEkor" class="block text-2xl sm:text-3xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bagian 2: Rumus 1 -->
+                    <section class="bg-slate-900/70 border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-indigo-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-extrabold">1</span>
+                                Rumus Kesatu
+                            </h2>
+                            <span class="text-[11px] text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">Asli + (+1) + (-1)</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2 text-sm">
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Gabungan Awal</span>
+                                <span id="r1Asli" class="font-mono font-bold text-white tracking-widest text-base">-</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Semua Ditambah 1</span>
+                                <span id="r1Plus" class="font-mono font-bold text-emerald-400 tracking-widest text-base">-</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Semua Dikurangi 1</span>
+                                <span id="r1Minus" class="font-mono font-bold text-amber-400 tracking-widest text-base">-</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-semibold text-slate-300">Hasil Gabungan Rumus 1 (12 Digit):</span>
+                                <button onclick="copyText('r1Gabungan', 'copyR1')" id="copyR1" class="text-[11px] font-medium text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                    Salin
+                                </button>
+                            </div>
+                            <div id="r1Gabungan" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-center font-mono text-lg sm:text-xl font-bold tracking-[0.2em] text-indigo-300 break-all">
+                                -
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bagian 3: Rumus 2 -->
+                    <section class="bg-gradient-to-br from-emerald-900/40 to-slate-900/90 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-extrabold">2</span>
+                                Rumus Kedua (Angka Kembar Dibuang)
+                            </h2>
+                            <button onclick="copyText('r2UnikPlain', 'copyR2')" id="copyR2" class="text-[11px] font-medium text-emerald-300 hover:text-emerald-200 bg-emerald-500/20 hover:bg-emerald-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                Salin
+                            </button>
+                        </div>
+
+                        <!-- Tampilan Bola Angka Unik -->
+                        <div id="r2BolaContainer" class="flex flex-wrap justify-center gap-2 py-2">
+                            <!-- Diisi lewat JS -->
+                        </div>
+
+                        <!-- Teks Polos untuk disalin -->
+                        <div class="flex items-center justify-between bg-slate-950/80 border border-emerald-500/20 rounded-xl px-4 py-2.5">
+                            <span class="text-xs text-slate-400">Format Angka:</span>
+                            <span id="r2UnikPlain" class="font-mono text-lg font-extrabold tracking-[0.25em] text-emerald-300">-</span>
+                        </div>
+                        <p id="r2Info" class="text-center text-xs text-emerald-200/70"></p>
+                    </section>
+
+                </div>
+
+                <!-- Bagian 4: Database History Penginputan -->
+                <section id="historySection" class="pt-5 border-t border-slate-700/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <span>🕒</span> Riwayat Input
+                            <span id="historyCount" class="text-[11px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full">0</span>
+                        </h2>
+                        <button 
+                            id="btnClearHistory" 
+                            class="hidden text-[11px] font-medium text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        >
+                            Hapus Semua
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        Klik salah satu riwayat di bawah untuk menampilkan kembali hasil prediksinya.
+                    </p>
+                    <div id="historyList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Divider antara Macau 4D dan Macau 5D -->
+                <div class="relative py-2">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t-2 border-dashed border-slate-700"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-slate-800 px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-purple-300 border border-purple-500/30">
+                            Mode Macau 5D (5 Digit)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Form Input Macau 5D -->
+                <div class="space-y-3">
+                    <label for="resultInput5D" class="block text-sm font-semibold text-purple-200 text-center">
+                        Masukkan 5 Angka Result Terakhir Macau 5D
+                    </label>
+                    <div class="flex gap-2 sm:gap-3">
+                        <input 
+                            type="text" 
+                            id="resultInput5D" 
+                            inputmode="numeric"
+                            maxlength="5" 
+                            placeholder="Contoh: 12345"
+                            class="w-full bg-slate-900 border-2 border-purple-500/40 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 rounded-2xl px-4 py-3.5 text-center text-2xl sm:text-3xl font-bold tracking-[0.35em] text-white placeholder:text-slate-600 placeholder:tracking-normal placeholder:text-base placeholder:font-normal transition-all outline-none"
+                        >
+                    </div>
+                    <!-- Pesan Error 5D -->
+                    <p id="errorMsg5D" class="hidden text-rose-400 text-xs sm:text-sm text-center font-medium bg-rose-500/10 border border-rose-500/20 py-2 px-3 rounded-xl"></p>
+
+                    <div class="flex gap-2.5 pt-1">
+                        <button 
+                            id="btnHitung5D"
+                            class="flex-1 bg-purple-600 hover:bg-purple-500 active:scale-[0.98] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-lg shadow-purple-600/30 transition-all text-sm sm:text-base cursor-pointer"
+                        >
+                            Hitung Prediksi 5D
+                        </button>
+                        <button 
+                            id="btnReset5D"
+                            class="bg-slate-700 hover:bg-slate-600 active:scale-[0.98] text-slate-200 font-semibold py-3.5 px-5 rounded-2xl transition-all text-sm sm:text-base cursor-pointer"
+                            title="Reset input 5D"
+                        >
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Output 5D (Awalnya tersembunyi) -->
+                <div id="outputSection5D" class="hidden space-y-6 pt-4 border-t border-purple-500/30">
+                    
+                    <!-- Pemisahan 5 Digit -->
+                    <section>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-3 text-center">
+                            Pemisahan 5 Digit Macau 5D
+                        </h2>
+                        <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-2.5 text-center shadow-inner">
+                                <span class="block text-[10px] font-bold text-purple-400 uppercase">D1</span>
+                                <span id="out5D_0" class="block text-xl sm:text-2xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-2.5 text-center shadow-inner">
+                                <span class="block text-[10px] font-bold text-indigo-400 uppercase">D2</span>
+                                <span id="out5D_1" class="block text-xl sm:text-2xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-2.5 text-center shadow-inner">
+                                <span class="block text-[10px] font-bold text-emerald-400 uppercase">D3</span>
+                                <span id="out5D_2" class="block text-xl sm:text-2xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-2.5 text-center shadow-inner">
+                                <span class="block text-[10px] font-bold text-amber-400 uppercase">D4</span>
+                                <span id="out5D_3" class="block text-xl sm:text-2xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-2.5 text-center shadow-inner">
+                                <span class="block text-[10px] font-bold text-rose-400 uppercase">D5</span>
+                                <span id="out5D_4" class="block text-xl sm:text-2xl font-extrabold text-white mt-1">-</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Rumus 1 untuk 5D -->
+                    <section class="bg-slate-900/70 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-purple-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-xs font-extrabold">1</span>
+                                Rumus Kesatu (5D)
+                            </h2>
+                            <span class="text-[11px] text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">Asli + (+1) + (-1)</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2 text-sm">
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Gabungan Awal (5D)</span>
+                                <span id="r1Asli5D" class="font-mono font-bold text-white tracking-widest text-base">-</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Semua Ditambah 1</span>
+                                <span id="r1Plus5D" class="font-mono font-bold text-emerald-400 tracking-widest text-base">-</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-700/50">
+                                <span class="text-slate-400 text-xs sm:text-sm">Semua Dikurangi 1</span>
+                                <span id="r1Minus5D" class="font-mono font-bold text-amber-400 tracking-widest text-base">-</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-semibold text-slate-300">Hasil Gabungan Rumus 1 (15 Digit):</span>
+                                <button onclick="copyText('r1Gabungan5D', 'copyR1_5D')" id="copyR1_5D" class="text-[11px] font-medium text-purple-300 hover:text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                    Salin
+                                </button>
+                            </div>
+                            <div id="r1Gabungan5D" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-center font-mono text-base sm:text-lg font-bold tracking-[0.18em] text-purple-300 break-all">
+                                -
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Rumus 2 untuk 5D -->
+                    <section class="bg-gradient-to-br from-emerald-900/40 to-slate-900/90 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-extrabold">2</span>
+                                Rumus Kedua 5D (Unik)
+                            </h2>
+                            <button onclick="copyText('r2UnikPlain5D', 'copyR2_5D')" id="copyR2_5D" class="text-[11px] font-medium text-emerald-300 hover:text-emerald-200 bg-emerald-500/20 hover:bg-emerald-500/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                Salin
+                            </button>
+                        </div>
+
+                        <div id="r2BolaContainer5D" class="flex flex-wrap justify-center gap-2 py-2">
+                            <!-- Diisi lewat JS -->
+                        </div>
+
+                        <div class="flex items-center justify-between bg-slate-950/80 border border-emerald-500/20 rounded-xl px-4 py-2.5">
+                            <span class="text-xs text-slate-400">Format Angka:</span>
+                            <span id="r2UnikPlain5D" class="font-mono text-lg font-extrabold tracking-[0.25em] text-emerald-300">-</span>
+                        </div>
+                        <p id="r2Info5D" class="text-center text-xs text-emerald-200/70"></p>
+                    </section>
+
+                </div>
+
+                <!-- Database History Penginputan 5D -->
+                <section id="historySection5D" class="pt-4 border-t border-slate-700/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <span>🕒</span> Riwayat Input 5D
+                            <span id="historyCount5D" class="text-[11px] font-bold bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded-full">0</span>
+                        </h2>
+                        <button 
+                            id="btnClearHistory5D" 
+                            class="hidden text-[11px] font-medium text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                        >
+                            Hapus Semua
+                        </button>
+                    </div>
+                    <div id="historyList5D" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="bg-slate-900/60 border-t border-slate-700/60 px-6 py-3.5 text-center">
+                <p class="text-[11px] text-slate-400">
+                    Catatan: Prediksi ini hanyalah alat bantu hitung rumus matematika angka (0–9).
+                </p>
+            </footer>
+        </div>
     </main>
-    <footer>Catatan: hasil hanya alat bantu hitung rumus matematika angka (0–9), bukan jaminan hasil.</footer>
-  </div>
-  <script src="./database.js"></script>
-  <script>
-    const stamp = () => new Intl.DateTimeFormat('id-ID', { dateStyle:'medium', timeStyle:'medium' }).format(new Date());
-    function calculate(size) {
-      const input = document.getElementById(`input${size}`);
-      const error = document.getElementById(`error${size}`);
-      const output = document.getElementById(`output${size}`);
-      const value = input.value.trim();
-      if (!new RegExp(`^\\d{${size}}$`).test(value)) { error.textContent = `Masukkan tepat ${size} angka (0-9).`; output.hidden = true; input.focus(); return; }
-      error.textContent = '';
-      const digits = [...value].map(Number);
-      const plus = digits.map(n => (n + 1) % 10);
-      const minus = digits.map(n => (n + 9) % 10);
-      const combined = [...digits, ...plus, ...minus];
-      const unique = [...new Set(combined)];
-      output.innerHTML = `<div><strong>Angka awal:</strong> ${digits.join(' ')}</div><div><strong>Ditambah 1:</strong> ${plus.join(' ')}</div><div><strong>Dikurangi 1:</strong> ${minus.join(' ')}</div><div><strong>Gabungan:</strong> ${combined.join('')}</div><div><strong>Angka unik:</strong> ${unique.join('')} (${unique.length})</div>`;
-      output.hidden = false;
-      const key = size === 4 ? 'history4D' : 'history5D';
-      const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D();
-      history.unshift({ id: Date.now(), angka: value, waktu: stamp(), unikCount: unique.length });
-      if (history.length > 50) history.pop();
-      (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, history);
-      renderHistory(size);
-    }
-    function renderHistory(size) {
-      const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D();
-      const container = document.getElementById(`history${size}`);
-      container.replaceChildren();
-      if (!history.length) { container.textContent = 'Belum ada riwayat tersimpan.'; return; }
-      history.forEach(item => {
-        const row = document.createElement('div'); row.className = 'history-row';
-        const info = document.createElement('span'); info.textContent = `${item.angka} — ${item.waktu} — ${item.unikCount} angka unik`;
-        const load = document.createElement('button'); load.textContent = 'Muat'; load.addEventListener('click', () => { document.getElementById(`input${size}`).value = item.angka; calculateFromHistory(size, item.angka); });
-        const remove = document.createElement('button'); remove.textContent = 'Hapus'; remove.addEventListener('click', () => { const next = history.filter(entry => entry.id !== item.id); (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, next); renderHistory(size); });
-        row.append(info, load, remove); container.append(row);
-      });
-    }
-    function calculateFromHistory(size, value) { document.getElementById(`input${size}`).value = value; calculate(size); const history = size === 4 ? MacauDB.get4D() : MacauDB.get5D(); history.shift(); (size === 4 ? MacauDB.save4D : MacauDB.save5D).call(MacauDB, history); renderHistory(size); }
-    for (const size of [4, 5]) {
-      const input = document.getElementById(`input${size}`);
-      input.addEventListener('input', () => { input.value = input.value.replace(/[^0-9]/g, '').slice(0, size); });
-      input.addEventListener('keydown', event => { if (event.key === 'Enter') calculate(size); });
-      document.getElementById(`calculate${size}`).addEventListener('click', () => calculate(size));
-      document.getElementById(`clear${size}`).addEventListener('click', () => { if (size === 4) MacauDB.save4D([]); else MacauDB.save5D([]); renderHistory(size); });
-      renderHistory(size);
-    }
-    document.getElementById('export').addEventListener('click', () => MacauDB.exportToJSON());
-    document.getElementById('sync').addEventListener('click', async () => {
-      const cfg = MacauDB.getGitHubConfig();
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        const owner = prompt('Username GitHub:'); if (!owner) return;
-        const repo = prompt('Nama repository:', 'prediksi-macau'); if (!repo) return;
-        const token = prompt('Personal Access Token dengan izin Contents: Read and write:'); if (!token) return;
-        MacauDB.saveGitHubConfig({ owner, repo, branch: 'main', path: 'database.json', token });
-      }
-      try { await MacauDB.syncToGitHub(); alert('Berhasil sync database.json ke GitHub.'); }
-      catch (err) { alert(`Gagal sync: ${err.message}`); }
-    });
-    MacauDB.initFromJSON().then(() => { renderHistory(4); renderHistory(5); });
-  </script>
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-600 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50">
+        Berhasil disalin!
+    </div>
+
+    <!-- Modal Pengaturan GitHub PAT -->
+    <div id="ghModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-800 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-slate-900/80 px-5 py-4 border-b border-slate-700 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <span>⚙️</span> Pengaturan GitHub API (PAT)
+                </h3>
+                <button id="btnCloseGHModal" type="button" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">✕</button>
+            </div>
+            <div class="p-5 space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Username GitHub</label>
+                    <input id="ghOwner" type="text" placeholder="contoh: budi-santoso" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white outline-none focus:border-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Nama Repository</label>
+                        <input id="ghRepo" type="text" placeholder="prediksi-macau" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Branch</label>
+                        <input id="ghBranch" type="text" value="main" placeholder="main" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-semibold mb-1">Personal Access Token (PAT)</label>
+                    <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white outline-none focus:border-indigo-500">
+                    <p class="text-[10px] text-slate-400 mt-1">
+                        Token hanya disimpan di browser perangkat ini (localStorage) dan membutuhkan izin <b>Contents: Read & Write</b>.
+                    </p>
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button id="btnSaveGHConfig" type="button" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Simpan Pengaturan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./database.js"></script>
+    <script>
+        const resultInput = document.getElementById('resultInput');
+        const btnHitung = document.getElementById('btnHitung');
+        const btnReset = document.getElementById('btnReset');
+        const btnExportDB = document.getElementById('btnExportDB');
+        const btnSyncGitHub = document.getElementById('btnSyncGitHub');
+        const btnOpenGHSettings = document.getElementById('btnOpenGHSettings');
+        const btnCloseGHModal = document.getElementById('btnCloseGHModal');
+        const btnSaveGHConfig = document.getElementById('btnSaveGHConfig');
+        const ghModal = document.getElementById('ghModal');
+        const errorMsg = document.getElementById('errorMsg');
+        const outputSection = document.getElementById('outputSection');
+        const historyList = document.getElementById('historyList');
+        const historyCount = document.getElementById('historyCount');
+        const btnClearHistory = document.getElementById('btnClearHistory');
+
+        const STORAGE_KEY = 'prediksi_macau_history_v1';
+
+        // Muat riwayat dari database lokal (localStorage) saat halaman dibuka
+        let historyData = loadHistory();
+        renderHistory();
+
+        // Tombol Export database.json
+        btnExportDB.addEventListener('click', () => {
+            if (typeof MacauDB !== 'undefined') {
+                MacauDB.exportToJSON();
+                showToast('File database.json berhasil diunduh!');
+            } else {
+                showToast('File database.js belum terhubung.');
+            }
+        });
+
+        // Pengaturan Modal GitHub PAT
+        btnOpenGHSettings.addEventListener('click', () => {
+            if (typeof MacauDB !== 'undefined') {
+                const cfg = MacauDB.getGitHubConfig();
+                document.getElementById('ghOwner').value = cfg.owner || '';
+                document.getElementById('ghRepo').value = cfg.repo || '';
+                document.getElementById('ghBranch').value = cfg.branch || 'main';
+                document.getElementById('ghToken').value = cfg.token || '';
+            }
+            ghModal.classList.remove('hidden');
+        });
+
+        btnCloseGHModal.addEventListener('click', () => ghModal.classList.add('hidden'));
+        ghModal.addEventListener('click', (e) => {
+            if (e.target === ghModal) ghModal.classList.add('hidden');
+        });
+
+        btnSaveGHConfig.addEventListener('click', () => {
+            if (typeof MacauDB === 'undefined') return;
+            MacauDB.saveGitHubConfig({
+                owner: document.getElementById('ghOwner').value.trim(),
+                repo: document.getElementById('ghRepo').value.trim(),
+                branch: document.getElementById('ghBranch').value.trim() || 'main',
+                path: 'database.json',
+                token: document.getElementById('ghToken').value.trim()
+            });
+            ghModal.classList.add('hidden');
+            showToast('Pengaturan GitHub disimpan di browser!');
+        });
+
+        // Tombol Sync langsung ke GitHub via REST API
+        btnSyncGitHub.addEventListener('click', async () => {
+            if (typeof MacauDB === 'undefined') {
+                showToast('File database.js belum terhubung.');
+                return;
+            }
+            const cfg = MacauDB.getGitHubConfig();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                ghModal.classList.remove('hidden');
+                showToast('Isi Username, Repo, dan PAT terlebih dahulu.');
+                return;
+            }
+
+            const originalText = btnSyncGitHub.textContent;
+            btnSyncGitHub.textContent = '⏳ Menyimpan...';
+            btnSyncGitHub.disabled = true;
+
+            try {
+                await MacauDB.syncToGitHub();
+                showToast('Berhasil Sync database.json ke GitHub!');
+            } catch (err) {
+                showToast('Gagal: ' + err.message);
+            } finally {
+                btnSyncGitHub.textContent = originalText;
+                btnSyncGitHub.disabled = false;
+            }
+        });
+
+        // Sinkronisasi awal dari database.json jika localStorage masih kosong
+        if (typeof MacauDB !== 'undefined') {
+            MacauDB.initFromJSON().then((data) => {
+                historyData = data.history4D;
+                renderHistory();
+                if (typeof historyData5D !== 'undefined') {
+                    historyData5D = data.history5D;
+                    renderHistory5D();
+                }
+            });
+        }
+
+        // Hanya izinkan input angka
+        resultInput.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);
+            errorMsg.classList.add('hidden');
+        });
+
+        // Tekan Enter untuk langsung menghitung
+        resultInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                hitungPrediksi(true);
+            }
+        });
+
+        btnHitung.addEventListener('click', () => hitungPrediksi(true));
+        btnReset.addEventListener('click', resetForm);
+        btnClearHistory.addEventListener('click', clearAllHistory);
+
+        /**
+         * Memuat data riwayat dari localStorage
+         */
+        function loadHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        /**
+         * Menyimpan array riwayat ke localStorage
+         */
+        function saveHistory() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(historyData));
+            } catch (err) {
+                showToast('Gagal menyimpan ke database lokal.');
+            }
+        }
+
+        /**
+         * Memformat waktu menjadi Hari, Tanggal Bulan Tahun - Jam:Menit:Detik
+         */
+        function formatTimestamp(date) {
+            const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const bulanList = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const pad = (n) => String(n).padStart(2, '0');
+
+            const hari = hariList[date.getDay()];
+            const tgl = pad(date.getDate());
+            const bln = bulanList[date.getMonth()];
+            const thn = date.getFullYear();
+            const jam = pad(date.getHours());
+            const mnt = pad(date.getMinutes());
+            const dtk = pad(date.getSeconds());
+
+            return `${hari}, ${tgl} ${bln} ${thn} • ${jam}:${mnt}:${dtk}`;
+        }
+
+        /**
+         * Fungsi utama untuk menghitung Rumus 1 dan Rumus 2
+         * @param {boolean} shouldSave - true jika perlu disimpan ke database riwayat
+         */
+        function hitungPrediksi(shouldSave = true) {
+            const val = resultInput.value.trim();
+
+            // Validasi harus tepat 4 digit angka
+            if (!/^\d{4}$/.test(val)) {
+                errorMsg.textContent = 'Mohon masukkan tepat 4 angka (0-9) terlebih dahulu.';
+                errorMsg.classList.remove('hidden');
+                outputSection.classList.add('hidden');
+                resultInput.focus();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+
+            // Pisahkan 4 angka menjadi AS, KOP, KEPALA, EKOR
+            const digits = val.split('').map(Number);
+            const [as, kop, kepala, ekor] = digits;
+
+            // Tampilkan pemisahan posisi
+            document.getElementById('outAs').textContent = as;
+            document.getElementById('outKop').textContent = kop;
+            document.getElementById('outKepala').textContent = kepala;
+            document.getElementById('outEkor').textContent = ekor;
+
+            // Rumus 1:
+            // - Gabungan awal: AS, KOP, KEPALA, EKOR
+            // - Ditambah 1 (modulo 10 agar 9 + 1 menjadi 0)
+            // - Dikurangi 1 (modulo 10 agar 0 - 1 menjadi 9)
+            const plus1 = digits.map(n => (n + 1) % 10);
+            const minus1 = digits.map(n => (n + 9) % 10);
+
+            const gabunganArr = [...digits, ...plus1, ...minus1];
+
+            document.getElementById('r1Asli').textContent = digits.join(' ');
+            document.getElementById('r1Plus').textContent = plus1.join(' ');
+            document.getElementById('r1Minus').textContent = minus1.join(' ');
+            document.getElementById('r1Gabungan').textContent = gabunganArr.join('');
+
+            // Rumus 2: Buang angka yang kembar dari hasil Rumus 1, lalu urutkan dari kecil ke besar
+            const unikArr = [...new Set(gabunganArr)].sort((a, b) => a - b);
+
+            // Tampilkan sebagai bola angka
+            const bolaContainer = document.getElementById('r2BolaContainer');
+            bolaContainer.innerHTML = '';
+            unikArr.forEach(num => {
+                const bola = document.createElement('span');
+                bola.className = 'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-md shadow-emerald-500/20 border border-emerald-200/50';
+                bola.textContent = num;
+                bolaContainer.appendChild(bola);
+            });
+
+            document.getElementById('r2UnikPlain').textContent = unikArr.join('');
+            document.getElementById('r2Info').textContent = `Total ${unikArr.length} angka unik tersisa (${gabunganArr.length - unikArr.length} angka kembar dibuang).`;
+
+            // Simpan ke database riwayat jika dipicu dari input baru
+            if (shouldSave) {
+                const now = new Date();
+                const entry = {
+                    id: Date.now(),
+                    angka: val,
+                    waktu: formatTimestamp(now),
+                    unikCount: unikArr.length
+                };
+                // Tambahkan di posisi paling atas
+                historyData.unshift(entry);
+                // Batasi maksimal 50 riwayat terakhir agar ringan
+                if (historyData.length > 50) {
+                    historyData.pop();
+                }
+                saveHistory();
+                renderHistory();
+            }
+
+            // Tampilkan bagian output
+            outputSection.classList.remove('hidden');
+        }
+
+        /**
+         * Menampilkan daftar riwayat ke dalam elemen historyList
+         */
+        function renderHistory() {
+            historyCount.textContent = historyData.length;
+
+            if (historyData.length === 0) {
+                btnClearHistory.classList.add('hidden');
+                historyList.innerHTML = `
+                    <div class="text-center py-5 bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl text-xs text-slate-500">
+                        Belum ada riwayat input tersimpan.
+                    </div>
+                `;
+                return;
+            }
+
+            btnClearHistory.classList.remove('hidden');
+            historyList.innerHTML = '';
+
+            historyData.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 bg-slate-900/80 hover:bg-slate-700/70 border border-slate-700/80 hover:border-indigo-500/50 rounded-2xl px-4 py-3 transition-all cursor-pointer group';
+
+                // Klik baris untuk memuat ulang angka dan menampilkan prediksinya
+                row.addEventListener('click', () => {
+                    resultInput.value = item.angka;
+                    hitungPrediksi(false);
+                    outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    showToast(`Prediksi untuk ${item.angka} dimuat kembali`);
+                });
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-mono font-extrabold text-base sm:text-lg tracking-[0.2em] px-3 py-1.5 rounded-xl group-hover:bg-indigo-500/25 transition-colors">
+                            ${item.angka}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs font-medium text-slate-300 truncate">${item.waktu}</p>
+                            <p class="text-[10px] text-emerald-400/90 mt-0.5">${item.unikCount} angka unik (Rumus 2)</p>
+                        </div>
+                    </div>
+                    <button 
+                        type="button" 
+                        class="text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition-colors cursor-pointer shrink-0" 
+                        title="Hapus riwayat ini"
+                    >
+                        ✕
+                    </button>
+                `;
+
+                // Tombol hapus per item (stopPropagation agar tidak memicu klik baris)
+                const delBtn = row.querySelector('button');
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    historyData = historyData.filter(h => h.id !== item.id);
+                    saveHistory();
+                    renderHistory();
+                    showToast(`Riwayat ${item.angka} dihapus`);
+                });
+
+                historyList.appendChild(row);
+            });
+        }
+
+        /**
+         * Menghapus seluruh riwayat penginputan
+         */
+        function clearAllHistory() {
+            historyData = [];
+            saveHistory();
+            renderHistory();
+            showToast('Semua riwayat berhasil dihapus');
+        }
+
+        /**
+         * Mereset input dan menyembunyikan hasil
+         */
+        function resetForm() {
+            resultInput.value = '';
+            errorMsg.classList.add('hidden');
+            outputSection.classList.add('hidden');
+            resultInput.focus();
+        }
+
+        /**
+         * Menyalin teks ke clipboard menggunakan document.execCommand('copy')
+         */
+        function copyText(elementId, buttonId) {
+            const text = document.getElementById(elementId).textContent.trim();
+            if (!text || text === '-') return;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(`Angka "${text}" berhasil disalin!`);
+                const btn = document.getElementById(buttonId);
+                if (btn) {
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Tersalin!';
+                    setTimeout(() => { btn.textContent = originalText; }, 1500);
+                }
+            } catch (err) {
+                showToast('Gagal menyalin angka.');
+            }
+
+            document.body.removeChild(tempTextarea);
+        }
+
+        /**
+         * Menampilkan notifikasi toast sementara
+         */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // ==========================================
+        // LOGIKA & DATABASE MACAU 5D (5 DIGIT)
+        // ==========================================
+        const resultInput5D = document.getElementById('resultInput5D');
+        const btnHitung5D = document.getElementById('btnHitung5D');
+        const btnReset5D = document.getElementById('btnReset5D');
+        const errorMsg5D = document.getElementById('errorMsg5D');
+        const outputSection5D = document.getElementById('outputSection5D');
+        const historyList5D = document.getElementById('historyList5D');
+        const historyCount5D = document.getElementById('historyCount5D');
+        const btnClearHistory5D = document.getElementById('btnClearHistory5D');
+
+        const STORAGE_KEY_5D = 'prediksi_macau_5d_history_v1';
+        let historyData5D = loadHistory5D();
+        renderHistory5D();
+
+        resultInput5D.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5);
+            errorMsg5D.classList.add('hidden');
+        });
+
+        resultInput5D.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                hitungPrediksi5D(true);
+            }
+        });
+
+        btnHitung5D.addEventListener('click', () => hitungPrediksi5D(true));
+        btnReset5D.addEventListener('click', resetForm5D);
+        btnClearHistory5D.addEventListener('click', clearAllHistory5D);
+
+        function loadHistory5D() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_5D);
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveHistory5D() {
+            try {
+                localStorage.setItem(STORAGE_KEY_5D, JSON.stringify(historyData5D));
+            } catch (err) {
+                showToast('Gagal menyimpan riwayat 5D.');
+            }
+        }
+
+        function hitungPrediksi5D(shouldSave = true) {
+            const val = resultInput5D.value.trim();
+
+            if (!/^\d{5}$/.test(val)) {
+                errorMsg5D.textContent = 'Mohon masukkan tepat 5 angka (0-9) untuk Macau 5D.';
+                errorMsg5D.classList.remove('hidden');
+                outputSection5D.classList.add('hidden');
+                resultInput5D.focus();
+                return;
+            }
+
+            errorMsg5D.classList.add('hidden');
+
+            const digits = val.split('').map(Number);
+            digits.forEach((d, idx) => {
+                document.getElementById(`out5D_${idx}`).textContent = d;
+            });
+
+            // Rumus 1 (5D): Asli + (+1) + (-1)
+            const plus1 = digits.map(n => (n + 1) % 10);
+            const minus1 = digits.map(n => (n + 9) % 10);
+            const gabunganArr = [...digits, ...plus1, ...minus1];
+
+            document.getElementById('r1Asli5D').textContent = digits.join(' ');
+            document.getElementById('r1Plus5D').textContent = plus1.join(' ');
+            document.getElementById('r1Minus5D').textContent = minus1.join(' ');
+            document.getElementById('r1Gabungan5D').textContent = gabunganArr.join('');
+
+            // Rumus 2 (5D): Buang angka kembar, lalu urutkan dari kecil ke besar
+            const unikArr = [...new Set(gabunganArr)].sort((a, b) => a - b);
+            const bolaContainer5D = document.getElementById('r2BolaContainer5D');
+            bolaContainer5D.innerHTML = '';
+            unikArr.forEach(num => {
+                const bola = document.createElement('span');
+                bola.className = 'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 font-extrabold text-lg sm:text-xl flex items-center justify-center shadow-md shadow-emerald-500/20 border border-emerald-200/50';
+                bola.textContent = num;
+                bolaContainer5D.appendChild(bola);
+            });
+
+            document.getElementById('r2UnikPlain5D').textContent = unikArr.join('');
+            document.getElementById('r2Info5D').textContent = `Total ${unikArr.length} angka unik tersisa (${gabunganArr.length - unikArr.length} angka kembar dibuang).`;
+
+            if (shouldSave) {
+                const now = new Date();
+                historyData5D.unshift({
+                    id: Date.now(),
+                    angka: val,
+                    waktu: formatTimestamp(now),
+                    unikCount: unikArr.length
+                });
+                if (historyData5D.length > 50) {
+                    historyData5D.pop();
+                }
+                saveHistory5D();
+                renderHistory5D();
+            }
+
+            outputSection5D.classList.remove('hidden');
+        }
+
+        function renderHistory5D() {
+            historyCount5D.textContent = historyData5D.length;
+
+            if (historyData5D.length === 0) {
+                btnClearHistory5D.classList.add('hidden');
+                historyList5D.innerHTML = `
+                    <div class="text-center py-5 bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl text-xs text-slate-500">
+                        Belum ada riwayat input 5D tersimpan.
+                    </div>
+                `;
+                return;
+            }
+
+            btnClearHistory5D.classList.remove('hidden');
+            historyList5D.innerHTML = '';
+
+            historyData5D.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 bg-slate-900/80 hover:bg-slate-700/70 border border-slate-700/80 hover:border-purple-500/50 rounded-2xl px-4 py-3 transition-all cursor-pointer group';
+
+                row.addEventListener('click', () => {
+                    resultInput5D.value = item.angka;
+                    hitungPrediksi5D(false);
+                    outputSection5D.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    showToast(`Prediksi 5D untuk ${item.angka} dimuat kembali`);
+                });
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono font-extrabold text-base sm:text-lg tracking-[0.15em] px-3 py-1.5 rounded-xl group-hover:bg-purple-500/25 transition-colors">
+                            ${item.angka}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] sm:text-xs font-medium text-slate-300 truncate">${item.waktu}</p>
+                            <p class="text-[10px] text-emerald-400/90 mt-0.5">${item.unikCount} angka unik (Rumus 2 5D)</p>
+                        </div>
+                    </div>
+                    <button 
+                        type="button" 
+                        class="text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition-colors cursor-pointer shrink-0" 
+                        title="Hapus riwayat 5D ini"
+                    >
+                        ✕
+                    </button>
+                `;
+
+                const delBtn = row.querySelector('button');
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    historyData5D = historyData5D.filter(h => h.id !== item.id);
+                    saveHistory5D();
+                    renderHistory5D();
+                    showToast(`Riwayat 5D ${item.angka} dihapus`);
+                });
+
+                historyList5D.appendChild(row);
+            });
+        }
+
+        function clearAllHistory5D() {
+            historyData5D = [];
+            saveHistory5D();
+            renderHistory5D();
+            showToast('Semua riwayat 5D berhasil dihapus');
+        }
+
+        function resetForm5D() {
+            resultInput5D.value = '';
+            errorMsg5D.classList.add('hidden');
+            outputSection5D.classList.add('hidden');
+            resultInput5D.focus();
+        }
+    </script>
 </body>
 </html>
+
+```
