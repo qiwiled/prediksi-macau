@@ -3,9 +3,15 @@
     "appName": "Prediksi Angka Macau",
     "version": "1.0.0",
     "description": "Database riwayat input angka Macau 4D dan 5D",
-    "lastUpdated": "2026-12-26T21:04:48.151Z"
+    "lastUpdated": "2026-12-26T21:06:16.270Z"
   },
   "history4D": [
+    {
+      "id": 1798319156440,
+      "angka": "9072",
+      "waktu": "Minggu, 27 Des 2026 • 04:05:56",
+      "unikCount": 8
+    },
     {
       "id": 1798291796305,
       "angka": "3170",
