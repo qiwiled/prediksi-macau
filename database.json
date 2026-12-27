@@ -3,37 +3,55 @@
     "appName": "Prediksi Angka Macau",
     "version": "1.0.0",
     "description": "Database riwayat input angka Macau 4D dan 5D",
-    "lastUpdated": "2026-12-26T21:08:54.020Z"
+    "lastUpdated": "2026-12-27T12:14:41.709Z"
   },
   "history4D": [
     {
-      "id": 1798319217494,
-      "angka": "2831",
-      "waktu": "Minggu, 27 Des 2026 • 04:06:57",
-      "unikCount": 8
+      "id": 1798373668272,
+      "angka": "1111",
+      "waktu": "Minggu, 27 Des 2026 • 19:14:28",
+      "unikCount": 3
     },
     {
-      "id": 1798319197203,
-      "angka": "9698",
-      "waktu": "Minggu, 27 Des 2026 • 04:06:37",
-      "unikCount": 6
-    },
-    {
-      "id": 1798319156440,
-      "angka": "9072",
-      "waktu": "Minggu, 27 Des 2026 • 04:05:56",
-      "unikCount": 8
-    },
-    {
-      "id": 1798291796305,
-      "angka": "3170",
-      "waktu": "Sabtu, 26 Des 2026 • 20:29:56",
+      "id": 1798373648044,
+      "angka": "8642",
+      "waktu": "Minggu, 27 Des 2026 • 19:14:08",
       "unikCount": 9
     },
     {
-      "id": 1798277085828,
+      "id": 1798373626148,
+      "angka": "1386",
+      "waktu": "Minggu, 27 Des 2026 • 19:13:46",
+      "unikCount": 10
+    },
+    {
+      "id": 1798373602876,
+      "angka": "2831",
+      "waktu": "Minggu, 27 Des 2026 • 19:13:22",
+      "unikCount": 8
+    },
+    {
+      "id": 1798373579389,
+      "angka": "9698",
+      "waktu": "Minggu, 27 Des 2026 • 19:12:59",
+      "unikCount": 6
+    },
+    {
+      "id": 1798373557018,
+      "angka": "9072",
+      "waktu": "Minggu, 27 Des 2026 • 19:12:37",
+      "unikCount": 8
+    },
+    {
+      "id": 1798291505607,
+      "angka": "3170",
+      "waktu": "Sabtu, 26 Des 2026 • 20:25:05",
+      "unikCount": 9
+    },
+    {
+      "id": 1798276091612,
       "angka": "6712",
-      "waktu": "26 Des 2026, 16.24.45",
+      "waktu": "26 Des 2026, 16.08.11",
       "unikCount": 8
     },
     {
@@ -45,9 +63,15 @@
   ],
   "history5D": [
     {
-      "id": 1798319002183,
+      "id": 1798373524517,
+      "angka": "00942",
+      "waktu": "Minggu, 27 Des 2026 • 19:12:04",
+      "unikCount": 8
+    },
+    {
+      "id": 1798373476781,
       "angka": "08867",
-      "waktu": "Minggu, 27 Des 2026 • 04:03:22",
+      "waktu": "Minggu, 27 Des 2026 • 19:11:16",
       "unikCount": 7
     },
     {
